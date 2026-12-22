@@ -12,13 +12,17 @@ interface GallerySectionProps {
   locale: Locale;
 }
 
+const INITIAL_VISIBLE_COUNT = 12;
+
 export const GallerySection: React.FC<GallerySectionProps> = ({ locale }) => {
   const t = i18n[locale];
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [showAll, setShowAll] = useState(false);
 
   const liveItems = getAllowedMediaByCategory('gallery-live');
   const renderItems = getAllowedMediaByCategory('gallery-renders');
   const galleryItems = [...liveItems, ...renderItems];
+  const visibleItems = showAll ? galleryItems : galleryItems.slice(0, INITIAL_VISIBLE_COUNT);
 
   const posterItems = [
     ...getAllowedMediaByCategory('poster'),
@@ -48,11 +52,10 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ locale }) => {
       id="gallery"
       eyebrow={t.sections.gallery.eyebrow}
       title={t.sections.gallery.title}
-      subtitle="On-ground site photos (displayed at compact card resolution) and concept visuals."
+      subtitle={`${galleryItems.length} on-ground site photos and concept visuals. Click any photo to view full size.`}
     >
-      {/* 4 low-res live photos + 1 concept render at sensible card sizes (no full-bleed) */}
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {galleryItems.map((item, idx) => (
+        {visibleItems.map((item, idx) => (
           <button
             key={item.file}
             type="button"
@@ -71,6 +74,18 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ locale }) => {
           </button>
         ))}
       </div>
+
+      {galleryItems.length > INITIAL_VISIBLE_COUNT && (
+        <div className="mt-8 text-center">
+          <button
+            type="button"
+            onClick={() => setShowAll((s) => !s)}
+            className="inline-flex items-center gap-2 rounded-full border border-[#0A3D2E]/25 bg-white px-6 py-2.5 text-xs font-semibold text-[#0A3D2E] shadow-sm transition-colors hover:border-[#C9A24B] hover:bg-[#0A3D2E] hover:text-[#FAF6EC]"
+          >
+            {showAll ? 'Show Fewer Photos' : `Show All ${galleryItems.length} Photos`}
+          </button>
+        </div>
+      )}
 
       {/* Posters & Catalog strip (status === "ok" only; claims-check items excluded) */}
       {posterItems.length > 0 && (
@@ -141,7 +156,9 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ locale }) => {
               aspectRatio="4/3"
               className="max-h-[75vh] rounded-xl"
             />
-            <p className="mt-3 text-center text-sm text-[#FAF6EC]/90">{activeItem.caption}</p>
+            <p className="mt-3 text-center text-sm text-[#FAF6EC]/90">
+              {activeItem.caption} ({(activeIndex ?? 0) + 1} / {galleryItems.length})
+            </p>
           </div>
 
           <button
