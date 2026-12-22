@@ -1,6 +1,15 @@
 import React from 'react';
 import { MessageCircle, Phone, Share2 } from 'lucide-react';
-import { Locale, getShareWhatsAppHref, getWhatsAppHref, i18n, project, trackEvent } from '../../lib/content';
+import {
+  AGENCY_PHONE_TEL,
+  Locale,
+  getShareWhatsAppHref,
+  getWhatsAppHref,
+  i18n,
+  isFieldConfirmed,
+  project,
+  trackEvent,
+} from '../../lib/content';
 
 interface FinalCtaSectionProps {
   locale: Locale;
@@ -8,6 +17,9 @@ interface FinalCtaSectionProps {
 
 export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ locale }) => {
   const t = i18n[locale];
+  const phoneDisplay = isFieldConfirmed(project.contact.phone)
+    ? project.contact.phone.value
+    : '0300-4154156';
 
   return (
     <section className="bg-[#0E6B73] py-16 text-[#FAF6EC] sm:py-20">
@@ -35,12 +47,12 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ locale }) => {
           </a>
 
           <a
-            href={`tel:${project.agency.phoneTel}`}
+            href={`tel:${AGENCY_PHONE_TEL}`}
             onClick={() => trackEvent('call_click', { location: 'final_cta' })}
             className="inline-flex items-center gap-2 rounded-xl border border-[#FAF6EC]/35 bg-[#FAF6EC]/10 px-6 py-3.5 text-sm font-semibold text-[#FAF6EC] hover:bg-[#FAF6EC]/20"
           >
             <Phone className="h-4 w-4 text-[#C9A24B]" />
-            <span>{project.agency.phoneDisplay}</span>
+            <span>{phoneDisplay}</span>
           </a>
 
           <a

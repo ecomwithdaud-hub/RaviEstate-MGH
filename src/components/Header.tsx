@@ -1,6 +1,15 @@
 import React, { useState } from 'react';
 import { Globe, Menu, Phone, Share2, X } from 'lucide-react';
-import { Locale, getShareWhatsAppHref, i18n, project, trackEvent } from '../lib/content';
+import {
+  AGENCY_PHONE_TEL,
+  Locale,
+  getAllowedMedia,
+  getShareWhatsAppHref,
+  i18n,
+  isFieldConfirmed,
+  project,
+  trackEvent,
+} from '../lib/content';
 
 interface HeaderProps {
   locale: Locale;
@@ -10,6 +19,15 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({ locale, onToggleLocale }) => {
   const [open, setOpen] = useState(false);
   const t = i18n[locale];
+
+  const mghLogo = getAllowedMedia('/assets/brand/mgh-logo.jpg');
+  const projectName = isFieldConfirmed(project.name) ? project.name.value : 'Mangla Greens Housing';
+  const agencyName = isFieldConfirmed(project.contact.presentedBy)
+    ? project.contact.presentedBy.value
+    : 'Ravi Estate';
+  const phoneDisplay = isFieldConfirmed(project.contact.phone)
+    ? project.contact.phone.value
+    : '0300-4154156';
 
   const links = [
     { href: '#hero', label: t.nav.overview },
@@ -27,15 +45,23 @@ export const Header: React.FC<HeaderProps> = ({ locale, onToggleLocale }) => {
     <header className="sticky top-0 z-40 border-b border-[#C9A24B]/25 bg-[#FAF6EC]/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a href="#hero" className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0A3D2E] font-serif text-base font-bold text-[#C9A24B]">
-            MGH
-          </span>
+          {mghLogo ? (
+            <img
+              src={mghLogo.file}
+              alt={mghLogo.alt}
+              className="h-9 w-9 rounded-lg border border-[#C9A24B]/40 object-cover"
+            />
+          ) : (
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0A3D2E] font-serif text-base font-bold text-[#C9A24B]">
+              MGH
+            </span>
+          )}
           <div className="leading-tight">
             <span className="block font-serif text-base font-semibold text-[#0A3D2E] sm:text-lg">
-              {project.projectName}
+              {projectName}
             </span>
             <span className="block text-[11px] tracking-wider uppercase text-[#0E6B73]">
-              {project.agency.name}
+              {agencyName}
             </span>
           </div>
         </a>
@@ -75,12 +101,12 @@ export const Header: React.FC<HeaderProps> = ({ locale, onToggleLocale }) => {
           </a>
 
           <a
-            href={`tel:${project.agency.phoneTel}`}
+            href={`tel:${AGENCY_PHONE_TEL}`}
             onClick={() => trackEvent('call_click', { location: 'header' })}
             className="hidden items-center gap-1.5 rounded-full bg-[#0A3D2E] px-3.5 py-1.5 text-xs font-medium text-[#FAF6EC] transition-colors hover:bg-[#0E6B73] md:inline-flex"
           >
             <Phone className="h-3.5 w-3.5 text-[#C9A24B]" />
-            <span>{project.agency.phoneDisplay}</span>
+            <span>{phoneDisplay}</span>
           </a>
 
           <button

@@ -1,0 +1,32 @@
+{
+  "faqs": [
+    {
+      "id": "faq-1",
+      "question": "[TO CONFIRM]",
+      "answer": "[TO CONFIRM]",
+      "questionUr": "[TO TRANSLATE]",
+      "answerUr": "[TO TRANSLATE]"
+    },
+    {
+      "id": "faq-2",
+      "question": "[TO CONFIRM]",
+      "answer": "[TO CONFIRM]",
+      "questionUr": "[TO TRANSLATE]",
+      "answerUr": "[TO TRANSLATE]"
+    },
+    {
+      "id": "faq-3",
+      "question": "[TO CONFIRM]",
+      "answer": "[TO CONFIRM]",
+      "questionUr": "[TO TRANSLATE]",
+      "answerUr": "[TO TRANSLATE]"
+    },
+    {
+      "id": "faq-4",
+      "question": "[TO CONFIRM]",
+      "answer": "[TO CONFIRM]",
+      "questionUr": "[TO TRANSLATE]",
+      "answerUr": "[TO TRANSLATE]"
+    }
+  ]
+}

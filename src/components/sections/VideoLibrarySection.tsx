@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Play, X } from 'lucide-react';
-import { IS_DEV, Locale, i18n, isConfirmed, project, trackEvent } from '../../lib/content';
+import { IS_DEV, Locale, getAllowedMedia, i18n, trackEvent } from '../../lib/content';
 import { MediaSlot } from '../MediaSlot';
 import { SectionShell } from '../SectionShell';
 
@@ -8,17 +8,52 @@ interface VideoLibrarySectionProps {
   locale: Locale;
 }
 
+const VIDEO_SLOTS = {
+  new: [
+    {
+      id: 'vid-new-1',
+      title: 'Latest Site Tour',
+      slot: '/assets/videos/new-01.mp4',
+      poster: '/assets/videos/new-01-poster.webp',
+      aspect: '16/9',
+      size: '1280x720 (< 20 MB)',
+    },
+    {
+      id: 'vid-new-2',
+      title: 'Latest Aerial Clip',
+      slot: '/assets/videos/new-02.mp4',
+      poster: '/assets/videos/new-02-poster.webp',
+      aspect: '9/16',
+      size: '720x1280 (< 20 MB)',
+    },
+  ],
+  earlier: [
+    {
+      id: 'vid-old-1',
+      title: 'Earlier Development Clip',
+      slot: '/assets/videos/earlier-01.mp4',
+      poster: '/assets/videos/earlier-01-poster.webp',
+      aspect: '9/16',
+      size: '720x1280 (< 20 MB)',
+    },
+    {
+      id: 'vid-old-2',
+      title: 'Earlier Site Walkthrough',
+      slot: '/assets/videos/earlier-02.mp4',
+      poster: '/assets/videos/earlier-02-poster.webp',
+      aspect: '9/16',
+      size: '720x1280 (< 20 MB)',
+    },
+  ],
+};
+
 export const VideoLibrarySection: React.FC<VideoLibrarySectionProps> = ({ locale }) => {
   const t = i18n[locale];
   const [tab, setTab] = useState<'new' | 'earlier'>('new');
-  const [activeVideo, setActiveVideo] = useState<{
-    id: string;
-    title: string;
-    slot: string;
-    poster: string;
-  } | null>(null);
+  const [activeVideo, setActiveVideo] = useState<(typeof VIDEO_SLOTS.new)[0] | null>(null);
 
-  const videos = project.videos[tab];
+  const videos = VIDEO_SLOTS[tab].filter((v) => IS_DEV || Boolean(getAllowedMedia(v.slot)));
+  if (videos.length === 0) return null;
 
   return (
     <SectionShell
@@ -45,7 +80,7 @@ export const VideoLibrarySection: React.FC<VideoLibrarySectionProps> = ({ locale
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
-        {videos.map((vid, idx) => (
+        {videos.map((vid) => (
           <button
             key={vid.id}
             type="button"
@@ -59,8 +94,8 @@ export const VideoLibrarySection: React.FC<VideoLibrarySectionProps> = ({ locale
               <MediaSlot
                 path={vid.poster}
                 type="image"
-                aspectRatio={idx === 0 && tab === 'new' ? '16/9' : '9/16'}
-                recommendedSize={idx === 0 && tab === 'new' ? '1280x720 (< 200 KB)' : '720x1280 (< 200 KB)'}
+                aspectRatio={vid.aspect}
+                recommendedSize={vid.size}
                 className="max-h-72"
               />
               <span className="absolute right-3 bottom-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#0A3D2E]/90 text-[#C9A24B] shadow">
@@ -68,12 +103,8 @@ export const VideoLibrarySection: React.FC<VideoLibrarySectionProps> = ({ locale
               </span>
             </div>
             <div className="mt-3 px-1">
-              <h3 className="font-serif text-xl font-semibold text-[#0A3D2E]">
-                {isConfirmed(vid.title) ? vid.title : `Video 0${idx + 1} — [TO CONFIRM]`}
-              </h3>
-              {(IS_DEV || isConfirmed(vid.date)) && (
-                <p className="mt-1 text-xs text-[#1B2420]/60">{vid.date}</p>
-              )}
+              <h3 className="font-serif text-xl font-semibold text-[#0A3D2E]">{vid.title}</h3>
+              <p className="mt-1 font-mono text-[11px] text-[#1B2420]/55">{vid.slot}</p>
             </div>
           </button>
         ))}

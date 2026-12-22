@@ -1,32 +1,37 @@
-{
-  "faqs": [
-    {
-      "id": "faq-1",
-      "question": "[TO CONFIRM]",
-      "answer": "[TO CONFIRM]",
-      "questionUr": "[TO TRANSLATE]",
-      "answerUr": "[TO TRANSLATE]"
-    },
-    {
-      "id": "faq-2",
-      "question": "[TO CONFIRM]",
-      "answer": "[TO CONFIRM]",
-      "questionUr": "[TO TRANSLATE]",
-      "answerUr": "[TO TRANSLATE]"
-    },
-    {
-      "id": "faq-3",
-      "question": "[TO CONFIRM]",
-      "answer": "[TO CONFIRM]",
-      "questionUr": "[TO TRANSLATE]",
-      "answerUr": "[TO TRANSLATE]"
-    },
-    {
-      "id": "faq-4",
-      "question": "[TO CONFIRM]",
-      "answer": "[TO CONFIRM]",
-      "questionUr": "[TO TRANSLATE]",
-      "answerUr": "[TO TRANSLATE]"
-    }
-  ]
-}
+[
+  {
+    "q": "What is Mangla Greens Housing (MGH)?",
+    "a": "Mangla Greens Housing is a lake-view housing project in Mangla Cantt, beside Mangla Water Resort and adjacent to Mirpur Azad Kashmir.",
+    "status": "confirmed"
+  },
+  {
+    "q": "Which plot sizes are available?",
+    "a": "Files are available for 5 Marla, 10 Marla and 1 Kanal plots. Commercial plots and villas are also part of the project.",
+    "status": "confirmed"
+  },
+  {
+    "q": "Is the project developed?",
+    "a": "Water, electricity, internet and security are available, and Precinct 1 of 6 is fully developed. Work continues on the remaining precincts.",
+    "status": "confirmed"
+  },
+  {
+    "q": "How do I get plot details or book a visit?",
+    "a": "Call or WhatsApp Mr. Nawaz Lashari at Ravi Estate on 0300-4154156, or visit the office at 98-D, DHA Phase 8 Broadway Commercial, Lahore.",
+    "status": "confirmed"
+  },
+  {
+    "q": "When will possession start?",
+    "a": "[TO CONFIRM] Balloting and possession are expected soon. A date is not announced here.",
+    "status": "pending"
+  },
+  {
+    "q": "Are the approvals and documents available?",
+    "a": "[TO CONFIRM] Add the approvals and legal documents once MGH provides them.",
+    "status": "pending"
+  },
+  {
+    "q": "Can overseas Pakistanis buy?",
+    "a": "[TO CONFIRM] Add the process once MGH confirms it.",
+    "status": "pending"
+  }
+]

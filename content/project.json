@@ -1,112 +1,258 @@
 {
-  "projectName": "Mangla Greens Housing",
-  "projectAcronym": "MGH",
-  "preparedBy": "Team Zepra Tech",
-  "agency": {
-    "name": "Ravi Estate",
-    "representative": "Mr. Nawaz Lashari",
-    "phoneDisplay": "0300-4154156",
-    "phoneTel": "+923004154156",
-    "whatsappNumber": "923004154156",
-    "whatsappMessage": "Assalam o Alaikum, I would like details about Mangla Greens Housing",
-    "address": "98-D, DHA Phase 8 Broadway Commercial, Lahore"
+  "_readme": "status = confirmed (safe to show) or pending (HIDE on the live page until the owner/MGH confirms). 'confirmed' items below were stated by Daud (Ravi Estate); the owner should re-check them before launch.",
+  "name": {
+    "value": "Mangla Greens Housing",
+    "status": "confirmed",
+    "source": "Daud (Ravi Estate)"
   },
-  "hero": {
-    "eyebrow": "Ravi Estate Presents",
-    "headline": "Mangla Greens Housing",
-    "claimTagline": "Pakistan's First Lake-View Project",
-    "subheadline": "[TO CONFIRM]",
-    "videoSlot": "/assets/hero/hero-video.mp4",
-    "posterSlot": "/assets/hero/hero-poster.webp"
+  "shortName": {
+    "value": "MGH",
+    "status": "confirmed",
+    "source": "Daud (Ravi Estate)"
   },
-  "quickFacts": [
-    { "id": "qf-1", "label": "Total Area", "value": "[TO CONFIRM]", "unit": "[TO CONFIRM]" },
-    { "id": "qf-2", "label": "Lake Frontage", "value": "[TO CONFIRM]", "unit": "[TO CONFIRM]" },
-    { "id": "qf-3", "label": "Precincts", "value": "[TO CONFIRM]", "unit": "[TO CONFIRM]" },
-    { "id": "qf-4", "label": "Approval Status", "value": "[TO CONFIRM]", "unit": "" }
-  ],
-  "whyMgh": [
-    { "id": "why-1", "icon": "Waves", "title": "[TO CONFIRM]", "description": "[TO CONFIRM]" },
-    { "id": "why-2", "icon": "MapPin", "title": "[TO CONFIRM]", "description": "[TO CONFIRM]" },
-    { "id": "why-3", "icon": "ShieldCheck", "title": "[TO CONFIRM]", "description": "[TO CONFIRM]" },
-    { "id": "why-4", "icon": "Trees", "title": "[TO CONFIRM]", "description": "[TO CONFIRM]" },
-    { "id": "why-5", "icon": "Compass", "title": "[TO CONFIRM]", "description": "[TO CONFIRM]" },
-    { "id": "why-6", "icon": "Landmark", "title": "[TO CONFIRM]", "description": "[TO CONFIRM]" }
-  ],
+  "alsoKnownAs": {
+    "value": "MGH Pakistan",
+    "status": "confirmed",
+    "source": "Daud (Ravi Estate)"
+  },
+  "projectLabel": {
+    "value": "Mangla 1 Core project",
+    "status": "confirmed",
+    "source": "Daud (Ravi Estate)"
+  },
+  "tagline": {
+    "value": "Pakistan's First Lake-View Project",
+    "status": "pending",
+    "source": "Listing site and Daud",
+    "note": "Confirm with MGH that this claim can be used"
+  },
+  "description": {
+    "value": "[TO CONFIRM]",
+    "status": "pending",
+    "source": "Daud (Ravi Estate)"
+  },
   "location": {
-    "summary": "[TO CONFIRM]",
-    "mapSlot": "/assets/location/location-map.webp",
-    "embedUrl": "[TO CONFIRM]",
-    "distanceChips": [
-      { "id": "dist-1", "place": "[TO CONFIRM]", "distance": "[TO CONFIRM]" },
-      { "id": "dist-2", "place": "[TO CONFIRM]", "distance": "[TO CONFIRM]" },
-      { "id": "dist-3", "place": "[TO CONFIRM]", "distance": "[TO CONFIRM]" },
-      { "id": "dist-4", "place": "[TO CONFIRM]", "distance": "[TO CONFIRM]" }
-    ],
-    "accessNotes": [
-      "[TO CONFIRM]"
-    ]
-  },
-  "masterplan": {
-    "imageSlot": "/assets/masterplan/masterplan.webp",
-    "summary": "[TO CONFIRM]",
-    "precincts": [
-      { "id": "precinct-1", "name": "[TO CONFIRM]", "status": "[TO CONFIRM]", "notes": "[TO CONFIRM]" },
-      { "id": "precinct-2", "name": "[TO CONFIRM]", "status": "[TO CONFIRM]", "notes": "[TO CONFIRM]" },
-      { "id": "precinct-3", "name": "[TO CONFIRM]", "status": "[TO CONFIRM]", "notes": "[TO CONFIRM]" }
-    ]
-  },
-  "gallery": [
-    { "id": "gal-1", "type": "image", "slot": "/assets/gallery/site-01.webp", "caption": "[TO CONFIRM]" },
-    { "id": "gal-2", "type": "image", "slot": "/assets/gallery/site-02.webp", "caption": "[TO CONFIRM]" },
-    { "id": "gal-3", "type": "image", "slot": "/assets/gallery/site-03.webp", "caption": "[TO CONFIRM]" },
-    { "id": "gal-4", "type": "video", "slot": "/assets/gallery/site-clip-01.mp4", "poster": "/assets/gallery/site-clip-01-poster.webp", "caption": "[TO CONFIRM]" },
-    { "id": "gal-5", "type": "image", "slot": "/assets/gallery/site-04.webp", "caption": "[TO CONFIRM]" },
-    { "id": "gal-6", "type": "image", "slot": "/assets/gallery/site-05.webp", "caption": "[TO CONFIRM]" }
-  ],
-  "progress": {
-    "beforeAfter": [
-      {
-        "id": "pair-1",
-        "title": "[TO CONFIRM]",
-        "beforeLabel": "Earlier",
-        "afterLabel": "Latest",
-        "beforeSlot": "/assets/progress/pair-01-before.webp",
-        "afterSlot": "/assets/progress/pair-01-after.webp"
+    "area": {
+      "value": "Mangla Cantt",
+      "status": "confirmed",
+      "source": "Daud (Ravi Estate)"
+    },
+    "nearby": {
+      "value": "Beside Mangla Water Resort; adjacent to Mirpur Azad Kashmir",
+      "status": "confirmed",
+      "source": "Daud (Ravi Estate)"
+    },
+    "access": {
+      "value": "Near GT Road and the motorway",
+      "status": "confirmed",
+      "source": "Daud (Ravi Estate)"
+    },
+    "mapPin": {
+      "value": "[TO CONFIRM]",
+      "status": "pending",
+      "source": "Daud (Ravi Estate)"
+    },
+    "distances": {
+      "islamabad": {
+        "value": "35 minutes via the upcoming Kharian-Islamabad motorway (M13)",
+        "status": "pending",
+        "source": "MGH brochure (read out by Daud)",
+        "note": "Motorway is described as upcoming; confirm wording"
+      },
+      "lahore": {
+        "value": "[TO CONFIRM]",
+        "status": "pending",
+        "source": "MGH brochure (read out by Daud)",
+        "note": "Dictated as '90 meters' via Kharian-Lahore M13; unit unclear"
       }
-    ],
-    "timeline": [
-      { "id": "tl-1", "date": "[TO CONFIRM]", "title": "[TO CONFIRM]", "description": "[TO CONFIRM]" },
-      { "id": "tl-2", "date": "[TO CONFIRM]", "title": "[TO CONFIRM]", "description": "[TO CONFIRM]" },
-      { "id": "tl-3", "date": "[TO CONFIRM]", "title": "[TO CONFIRM]", "description": "[TO CONFIRM]" }
-    ]
+    },
+    "motorwayNote": {
+      "value": "Motorway is on the way to MGH",
+      "status": "pending",
+      "source": "Daud",
+      "note": "Marketing claim; needs a reliable source before it appears on the site"
+    }
   },
-  "plotOptions": [
-    { "id": "plot-5m", "size": "5 Marla", "category": "Residential", "dimensions": "[TO CONFIRM]", "notes": "[TO CONFIRM]" },
-    { "id": "plot-10m", "size": "10 Marla", "category": "Residential", "dimensions": "[TO CONFIRM]", "notes": "[TO CONFIRM]" },
-    { "id": "plot-1k", "size": "1 Kanal", "category": "Residential", "dimensions": "[TO CONFIRM]", "notes": "[TO CONFIRM]" },
-    { "id": "plot-comm", "size": "Commercial", "category": "Commercial", "dimensions": "[TO CONFIRM]", "notes": "[TO CONFIRM]" }
-  ],
-  "paymentPlanPdf": "/documents/payment-plan.pdf",
-  "bookingSteps": [
-    { "step": 1, "title": "[TO CONFIRM]", "description": "[TO CONFIRM]" },
-    { "step": 2, "title": "[TO CONFIRM]", "description": "[TO CONFIRM]" },
-    { "step": 3, "title": "[TO CONFIRM]", "description": "[TO CONFIRM]" },
-    { "step": 4, "title": "[TO CONFIRM]", "description": "[TO CONFIRM]" }
-  ],
-  "documents": [
-    { "id": "doc-1", "title": "[TO CONFIRM]", "file": "/documents/payment-plan.pdf", "type": "PDF" },
-    { "id": "doc-2", "title": "[TO CONFIRM]", "file": "/documents/project-brochure.pdf", "type": "PDF" },
-    { "id": "doc-3", "title": "[TO CONFIRM]", "file": "/documents/noc-approvals.pdf", "type": "PDF" }
-  ],
-  "videos": {
-    "new": [
-      { "id": "vid-new-1", "title": "[TO CONFIRM]", "date": "[TO CONFIRM]", "slot": "/assets/videos/new-01.mp4", "poster": "/assets/videos/new-01-poster.webp" },
-      { "id": "vid-new-2", "title": "[TO CONFIRM]", "date": "[TO CONFIRM]", "slot": "/assets/videos/new-02.mp4", "poster": "/assets/videos/new-02-poster.webp" }
+  "precincts": {
+    "total": {
+      "value": 6,
+      "status": "confirmed",
+      "source": "Daud (Ravi Estate)"
+    },
+    "precinct1": {
+      "value": "Fully developed",
+      "status": "confirmed",
+      "source": "Daud (Ravi Estate)"
+    },
+    "others": {
+      "value": "Work in progress on the remaining precincts",
+      "status": "confirmed",
+      "source": "Daud",
+      "note": "Daud said 6 precincts, 1 developed and work on 4 more; confirm status of the sixth"
+    },
+    "perPrecinctDetails": {
+      "value": "[TO CONFIRM]",
+      "status": "pending",
+      "source": "Daud (Ravi Estate)"
+    }
+  },
+  "plots": {
+    "residential": {
+      "value": [
+        "5 Marla",
+        "10 Marla",
+        "1 Kanal"
+      ],
+      "status": "confirmed",
+      "source": "Daud (Ravi Estate)"
+    },
+    "commercial": {
+      "value": [
+        "4 Marla",
+        "8 Marla"
+      ],
+      "status": "confirmed",
+      "source": "Google listings, confirmed correct by Daud"
+    },
+    "villas": {
+      "value": [
+        "5 Marla (2-bedroom)",
+        "10 Marla (3-bedroom)"
+      ],
+      "status": "confirmed",
+      "source": "Google listings, confirmed correct by Daud"
+    },
+    "farmhouses": {
+      "value": "Serene Farmhouses project",
+      "status": "pending",
+      "source": "Online listings",
+      "note": "Confirm availability and sizes"
+    },
+    "availability": {
+      "value": "Files available",
+      "status": "confirmed",
+      "source": "Daud",
+      "note": "Keep general; no stock numbers on the site"
+    },
+    "prices": {
+      "value": "Not shown on the site. Share the payment plan on request.",
+      "status": "confirmed",
+      "source": "Daud"
+    }
+  },
+  "utilities": {
+    "value": [
+      "Water",
+      "Electricity",
+      "Internet",
+      "Security"
     ],
-    "earlier": [
-      { "id": "vid-old-1", "title": "[TO CONFIRM]", "date": "[TO CONFIRM]", "slot": "/assets/videos/earlier-01.mp4", "poster": "/assets/videos/earlier-01-poster.webp" },
-      { "id": "vid-old-2", "title": "[TO CONFIRM]", "date": "[TO CONFIRM]", "slot": "/assets/videos/earlier-02.mp4", "poster": "/assets/videos/earlier-02-poster.webp" }
-    ]
+    "status": "confirmed",
+    "source": "Daud",
+    "note": "Owner to re-check"
+  },
+  "facilities": {
+    "golf18": {
+      "value": "18-hole golf course",
+      "status": "pending",
+      "source": "Online listings",
+      "note": "Existing or planned?"
+    },
+    "ridingClub": {
+      "value": "Riding club",
+      "status": "pending",
+      "source": "Online listings",
+      "note": "Existing or planned?"
+    },
+    "waterSportsClub": {
+      "value": "Water sports club",
+      "status": "pending",
+      "source": "Online listings",
+      "note": "Existing or planned?"
+    },
+    "boatClub": {
+      "value": "Mangla Boat Club",
+      "status": "pending",
+      "source": "MGH brochure (read out by Daud)",
+      "note": "Existing or planned?"
+    },
+    "skeetShooting": {
+      "value": "Skeet shooting to be introduced",
+      "status": "pending",
+      "source": "MGH brochure (read out by Daud)",
+      "note": "Planned"
+    },
+    "airQuality": {
+      "value": "AQI below 60",
+      "status": "pending",
+      "source": "MGH brochure (read out by Daud)",
+      "note": "Needs a measurement source"
+    },
+    "carbon": {
+      "value": "Zero carbon footprint",
+      "status": "pending",
+      "source": "MGH brochure (read out by Daud)",
+      "note": "Needs a basis"
+    }
+  },
+  "vision": {
+    "value": "Peaceful living in harmony with nature, without disrupting Mangla's natural beauty.",
+    "status": "pending",
+    "source": "MGH brochure (read out by Daud)",
+    "note": "Use MGH's own wording"
+  },
+  "mangla": {
+    "value": "Hills overlooking one of Pakistan's prized freshwater lakes, near the world's 7th largest dam.",
+    "status": "pending",
+    "source": "MGH brochure (read out by Daud)",
+    "note": "Confirm the dam ranking wording"
+  },
+  "balloting": {
+    "value": "Balloting and possession expected soon",
+    "status": "confirmed",
+    "source": "Daud",
+    "note": "Do not give dates until confirmed"
+  },
+  "approvals": {
+    "value": "[TO CONFIRM]",
+    "status": "pending",
+    "source": "Daud (Ravi Estate)"
+  },
+  "developer": {
+    "value": "[TO CONFIRM]",
+    "status": "pending",
+    "source": "Daud (Ravi Estate)"
+  },
+  "contact": {
+    "presentedBy": {
+      "value": "Ravi Estate",
+      "status": "confirmed",
+      "source": "Ravi Estate"
+    },
+    "person": {
+      "value": "Mr. Nawaz Lashari",
+      "status": "confirmed",
+      "source": "Ravi Estate"
+    },
+    "phone": {
+      "value": "0300-4154156",
+      "status": "confirmed",
+      "source": "Ravi Estate"
+    },
+    "whatsapp": {
+      "value": "https://wa.me/923004154156",
+      "status": "confirmed",
+      "source": "Ravi Estate"
+    },
+    "address": {
+      "value": "98-D, DHA Phase 8 Broadway Commercial, Lahore, Pakistan",
+      "status": "confirmed",
+      "source": "Ravi Estate"
+    },
+    "social": {
+      "value": "[TO CONFIRM]",
+      "status": "pending",
+      "source": "Daud (Ravi Estate)"
+    }
   }
 }

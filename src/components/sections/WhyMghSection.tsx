@@ -1,17 +1,8 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Compass, Landmark, MapPin, ShieldCheck, Trees, Waves } from 'lucide-react';
-import { IS_DEV, Locale, i18n, isConfirmed, project } from '../../lib/content';
+import { Locale, i18n, isFieldConfirmed, project } from '../../lib/content';
 import { SectionShell } from '../SectionShell';
-
-const iconMap = {
-  Waves,
-  MapPin,
-  ShieldCheck,
-  Trees,
-  Compass,
-  Landmark,
-};
 
 interface WhyMghSectionProps {
   locale: Locale;
@@ -20,7 +11,68 @@ interface WhyMghSectionProps {
 export const WhyMghSection: React.FC<WhyMghSectionProps> = ({ locale }) => {
   const t = i18n[locale];
   const shouldReduceMotion = useReducedMotion();
-  const items = project.whyMgh.filter((item) => IS_DEV || isConfirmed(item.title));
+
+  const items: Array<{ id: string; icon: React.ComponentType<{ className?: string }>; title: string; description: string }> = [];
+
+  if (isFieldConfirmed(project.location.area)) {
+    items.push({
+      id: 'why-area',
+      icon: MapPin,
+      title: project.location.area.value,
+      description: isFieldConfirmed(project.location.nearby)
+        ? project.location.nearby.value
+        : 'Prime residential setting.',
+    });
+  }
+
+  if (isFieldConfirmed(project.location.access)) {
+    items.push({
+      id: 'why-access',
+      icon: Compass,
+      title: 'Road Connectivity',
+      description: project.location.access.value,
+    });
+  }
+
+  if (isFieldConfirmed(project.precincts.total) && isFieldConfirmed(project.precincts.precinct1)) {
+    items.push({
+      id: 'why-precincts',
+      icon: Landmark,
+      title: `${project.precincts.total.value} Planned Precincts`,
+      description: `Precinct 1: ${project.precincts.precinct1.value}. ${
+        isFieldConfirmed(project.precincts.others) ? project.precincts.others.value : ''
+      }`.trim(),
+    });
+  }
+
+  if (isFieldConfirmed(project.utilities)) {
+    items.push({
+      id: 'why-utilities',
+      icon: ShieldCheck,
+      title: 'Core Utilities Available',
+      description: project.utilities.value.join(', '),
+    });
+  }
+
+  if (isFieldConfirmed(project.plots.residential)) {
+    items.push({
+      id: 'why-plots',
+      icon: Trees,
+      title: 'Residential & Commercial Options',
+      description: `Residential: ${project.plots.residential.value.join(', ')}. ${
+        isFieldConfirmed(project.plots.villas) ? `Villas: ${project.plots.villas.value.join(', ')}.` : ''
+      }`,
+    });
+  }
+
+  if (isFieldConfirmed(project.balloting)) {
+    items.push({
+      id: 'why-balloting',
+      icon: Waves,
+      title: 'Upcoming Milestone',
+      description: project.balloting.value,
+    });
+  }
 
   if (items.length === 0) return null;
 
@@ -32,8 +84,7 @@ export const WhyMghSection: React.FC<WhyMghSectionProps> = ({ locale }) => {
     >
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item, idx) => {
-          const Icon = iconMap[item.icon as keyof typeof iconMap] ?? Compass;
-          const confirmed = isConfirmed(item.title);
+          const Icon = item.icon;
           return (
             <motion.article
               key={item.id}
@@ -47,10 +98,10 @@ export const WhyMghSection: React.FC<WhyMghSectionProps> = ({ locale }) => {
                 <Icon className="h-5 w-5" />
               </div>
               <h3 className="font-serif text-2xl font-semibold text-[#0A3D2E]">
-                {confirmed ? item.title : `Highlight 0${idx + 1} — [TO CONFIRM]`}
+                {item.title}
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-[#1B2420]/75">
-                {isConfirmed(item.description) ? item.description : '[TO CONFIRM]'}
+                {item.description}
               </p>
             </motion.article>
           );

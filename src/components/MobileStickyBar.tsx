@@ -1,6 +1,13 @@
 import React from 'react';
 import { MessageCircle, Phone, Share2 } from 'lucide-react';
-import { Locale, getShareWhatsAppHref, getWhatsAppHref, i18n, project, trackEvent } from '../lib/content';
+import {
+  AGENCY_PHONE_TEL,
+  Locale,
+  getShareWhatsAppHref,
+  getWhatsAppHref,
+  i18n,
+  trackEvent,
+} from '../lib/content';
 
 interface MobileStickyBarProps {
   locale: Locale;
@@ -17,7 +24,7 @@ export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({ locale }) => {
     >
       <div className="mx-auto flex max-w-md items-center gap-2">
         <a
-          href={`tel:${project.agency.phoneTel}`}
+          href={`tel:${AGENCY_PHONE_TEL}`}
           onClick={() => trackEvent('call_click', { location: 'mobile_sticky' })}
           className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#FAF6EC]/25 bg-[#FAF6EC]/10 px-3 py-2.5 text-xs font-semibold text-[#FAF6EC]"
         >

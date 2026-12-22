@@ -1,13 +1,22 @@
 import React from 'react';
-import { faqs, isConfirmed, project } from '../lib/content';
+import { AGENCY_PHONE_TEL, faqs, isFieldConfirmed, project } from '../lib/content';
 
 export const JsonLd: React.FC = () => {
+  const agencyName = isFieldConfirmed(project.contact.presentedBy)
+    ? project.contact.presentedBy.value
+    : 'Ravi Estate';
+  const projectName = isFieldConfirmed(project.name) ? project.name.value : 'Mangla Greens Housing';
+  const shortName = isFieldConfirmed(project.shortName) ? project.shortName.value : 'MGH';
+  const personName = isFieldConfirmed(project.contact.person)
+    ? project.contact.person.value
+    : 'Mr. Nawaz Lashari';
+
   const realEstateSchema = {
     '@context': 'https://schema.org',
     '@type': 'RealEstateAgent',
-    name: project.agency.name,
-    description: `${project.projectName} (${project.projectAcronym}) authorized briefing desk.`,
-    telephone: project.agency.phoneTel,
+    name: agencyName,
+    description: `${projectName} (${shortName}) authorized briefing desk.`,
+    telephone: AGENCY_PHONE_TEL,
     address: {
       '@type': 'PostalAddress',
       streetAddress: '98-D, DHA Phase 8 Broadway Commercial',
@@ -16,22 +25,21 @@ export const JsonLd: React.FC = () => {
     },
     employee: {
       '@type': 'Person',
-      name: project.agency.representative,
+      name: personName,
     },
   };
 
-  const confirmedFaqs = faqs.filter((f) => isConfirmed(f.question) && isConfirmed(f.answer));
   const faqSchema =
-    confirmedFaqs.length > 0
+    faqs.length > 0
       ? {
           '@context': 'https://schema.org',
           '@type': 'FAQPage',
-          mainEntity: confirmedFaqs.map((f) => ({
+          mainEntity: faqs.map((f) => ({
             '@type': 'Question',
-            name: f.question,
+            name: f.q,
             acceptedAnswer: {
               '@type': 'Answer',
-              text: f.answer,
+              text: f.a,
             },
           })),
         }

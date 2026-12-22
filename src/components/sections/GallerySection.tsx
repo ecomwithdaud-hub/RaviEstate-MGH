@@ -1,6 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, Play, X } from 'lucide-react';
-import { IS_DEV, Locale, i18n, isConfirmed, project, trackEvent } from '../../lib/content';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import {
+  Locale,
+  getAllowedMediaByCategory,
+  i18n,
+} from '../../lib/content';
 import { MediaSlot } from '../MediaSlot';
 import { SectionShell } from '../SectionShell';
 
@@ -11,59 +15,95 @@ interface GallerySectionProps {
 export const GallerySection: React.FC<GallerySectionProps> = ({ locale }) => {
   const t = i18n[locale];
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const items = project.gallery;
+
+  const liveItems = getAllowedMediaByCategory('gallery-live');
+  const renderItems = getAllowedMediaByCategory('gallery-renders');
+  const galleryItems = [...liveItems, ...renderItems];
+
+  const posterItems = [
+    ...getAllowedMediaByCategory('poster'),
+    ...getAllowedMediaByCategory('poster-carousel'),
+    ...getAllowedMediaByCategory('catalog'),
+  ];
 
   useEffect(() => {
     if (activeIndex === null) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setActiveIndex(null);
-      if (e.key === 'ArrowRight') setActiveIndex((i) => (i === null ? 0 : (i + 1) % items.length));
+      if (e.key === 'ArrowRight')
+        setActiveIndex((i) => (i === null ? 0 : (i + 1) % galleryItems.length));
       if (e.key === 'ArrowLeft')
-        setActiveIndex((i) => (i === null ? 0 : (i - 1 + items.length) % items.length));
+        setActiveIndex((i) =>
+          i === null ? 0 : (i - 1 + galleryItems.length) % galleryItems.length
+        );
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeIndex, items.length]);
+  }, [activeIndex, galleryItems.length]);
 
-  const activeItem = activeIndex !== null ? items[activeIndex] : null;
+  const activeItem = activeIndex !== null ? galleryItems[activeIndex] : null;
 
   return (
     <SectionShell
       id="gallery"
       eyebrow={t.sections.gallery.eyebrow}
       title={t.sections.gallery.title}
+      subtitle="On-ground site photos (displayed at compact card resolution) and concept visuals."
     >
-      <div className="columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3">
-        {items.map((item, idx) => (
-          <div key={item.id} className="break-inside-avoid">
-            <button
-              type="button"
-              onClick={() => {
-                setActiveIndex(idx);
-                if (item.type === 'video') trackEvent('video_play', { source: 'gallery', id: item.id });
-              }}
-              className="group relative block w-full overflow-hidden rounded-2xl border border-[#C9A24B]/25 bg-white/75 p-2 text-left shadow-sm transition-transform hover:-translate-y-0.5"
-            >
-              <div className="relative overflow-hidden rounded-xl">
-                <MediaSlot
-                  path={item.type === 'video' && item.poster ? item.poster : item.slot}
-                  type="image"
-                  aspectRatio={item.type === 'video' ? '9/16' : idx % 2 === 0 ? '4/3' : '3/4'}
-                  recommendedSize={item.type === 'video' ? '720x1280 (< 200 KB)' : '1600x1200 (< 350 KB)'}
-                />
-                {item.type === 'video' && (
-                  <span className="absolute right-3 bottom-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#0A3D2E]/90 text-[#C9A24B] shadow">
-                    <Play className="h-4 w-4 fill-current" />
-                  </span>
-                )}
-              </div>
-              {(IS_DEV || isConfirmed(item.caption)) && (
-                <p className="mt-2 px-1 text-xs text-[#1B2420]/70">{item.caption}</p>
-              )}
-            </button>
-          </div>
+      {/* 4 low-res live photos + 1 concept render at sensible card sizes (no full-bleed) */}
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {galleryItems.map((item, idx) => (
+          <button
+            key={item.file}
+            type="button"
+            onClick={() => setActiveIndex(idx)}
+            className="group overflow-hidden rounded-2xl border border-[#C9A24B]/25 bg-white/80 p-2.5 text-left shadow-sm transition-transform hover:-translate-y-0.5"
+          >
+            <div className="overflow-hidden rounded-xl">
+              <MediaSlot
+                path={item.file}
+                type="image"
+                aspectRatio="4/3"
+                recommendedSize="1600x1200"
+              />
+            </div>
+            <p className="mt-2.5 px-1 text-xs font-medium text-[#0A3D2E]">{item.caption}</p>
+          </button>
         ))}
       </div>
+
+      {/* Posters & Catalog strip (status === "ok" only; claims-check items excluded) */}
+      {posterItems.length > 0 && (
+        <div className="mt-14 border-t border-[#C9A24B]/25 pt-10">
+          <div className="mb-6">
+            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#C9A24B]">
+              Official Graphics
+            </p>
+            <h3 className="mt-1 font-serif text-2xl font-semibold text-[#0A3D2E]">
+              Posters &amp; Catalog
+            </h3>
+          </div>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+            {posterItems.map((poster) => (
+              <div
+                key={poster.file}
+                className="overflow-hidden rounded-xl border border-[#C9A24B]/25 bg-white/80 p-2 shadow-sm"
+              >
+                <MediaSlot
+                  path={poster.file}
+                  type="image"
+                  aspectRatio="4/5"
+                  recommendedSize="1080x1350"
+                  className="rounded-lg"
+                />
+                <p className="mt-2 truncate px-1 text-[11px] font-medium text-[#1B2420]/75">
+                  {poster.caption}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {activeItem && (
         <div
@@ -83,30 +123,32 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ locale }) => {
 
           <button
             type="button"
-            onClick={() => setActiveIndex((i) => (i === null ? 0 : (i - 1 + items.length) % items.length))}
+            onClick={() =>
+              setActiveIndex((i) =>
+                i === null ? 0 : (i - 1 + galleryItems.length) % galleryItems.length
+              )
+            }
             aria-label="Previous item"
             className="mr-2 hidden h-10 w-10 items-center justify-center rounded-full bg-[#FAF6EC]/15 text-[#FAF6EC] hover:bg-[#FAF6EC]/25 sm:inline-flex"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
 
-          <div className="w-full max-w-3xl rounded-2xl bg-[#0A3D2E] p-3">
+          <div className="w-full max-w-2xl rounded-2xl bg-[#0A3D2E] p-3">
             <MediaSlot
-              path={activeItem.slot}
-              poster={activeItem.poster}
-              type={activeItem.type as 'image' | 'video'}
-              controls={activeItem.type === 'video'}
-              aspectRatio={activeItem.type === 'video' ? '9/16' : '4/3'}
+              path={activeItem.file}
+              type="image"
+              aspectRatio="4/3"
               className="max-h-[75vh] rounded-xl"
             />
-            {(IS_DEV || isConfirmed(activeItem.caption)) && (
-              <p className="mt-3 text-center text-sm text-[#FAF6EC]/85">{activeItem.caption}</p>
-            )}
+            <p className="mt-3 text-center text-sm text-[#FAF6EC]/90">{activeItem.caption}</p>
           </div>
 
           <button
             type="button"
-            onClick={() => setActiveIndex((i) => (i === null ? 0 : (i + 1) % items.length))}
+            onClick={() =>
+              setActiveIndex((i) => (i === null ? 0 : (i + 1) % galleryItems.length))
+            }
             aria-label="Next item"
             className="ml-2 hidden h-10 w-10 items-center justify-center rounded-full bg-[#FAF6EC]/15 text-[#FAF6EC] hover:bg-[#FAF6EC]/25 sm:inline-flex"
           >

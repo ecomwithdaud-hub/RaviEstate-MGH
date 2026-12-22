@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { RotateCcw, ZoomIn, ZoomOut } from 'lucide-react';
-import { IS_DEV, Locale, i18n, isConfirmed, project } from '../../lib/content';
+import { Locale, i18n, isFieldConfirmed, project } from '../../lib/content';
 import { MediaSlot } from '../MediaSlot';
 import { SectionShell } from '../SectionShell';
 
@@ -11,15 +11,37 @@ interface MasterplanSectionProps {
 export const MasterplanSection: React.FC<MasterplanSectionProps> = ({ locale }) => {
   const t = i18n[locale];
   const [zoom, setZoom] = useState(1);
-  const { masterplan } = project;
-  const precincts = masterplan.precincts.filter((p) => IS_DEV || isConfirmed(p.name));
+  const { precincts } = project;
+
+  const precinctCards: Array<{ id: string; name: string; status: string; notes?: string }> = [];
+  if (isFieldConfirmed(precincts.precinct1)) {
+    precinctCards.push({
+      id: 'precinct-1',
+      name: 'Precinct 1',
+      status: precincts.precinct1.value,
+    });
+  }
+  if (isFieldConfirmed(precincts.others)) {
+    precinctCards.push({
+      id: 'precinct-others',
+      name: isFieldConfirmed(precincts.total)
+        ? `Precincts 2–${precincts.total.value}`
+        : 'Remaining Precincts',
+      status: 'In Progress',
+      notes: precincts.others.value,
+    });
+  }
 
   return (
     <SectionShell
       id="masterplan"
       eyebrow={t.sections.masterplan.eyebrow}
       title={t.sections.masterplan.title}
-      subtitle={isConfirmed(masterplan.summary) ? masterplan.summary : IS_DEV ? '[TO CONFIRM]' : undefined}
+      subtitle={
+        isFieldConfirmed(precincts.total)
+          ? `${precincts.total.value} precincts planned across the project.`
+          : undefined
+      }
     >
       <div className="rounded-2xl border border-[#C9A24B]/30 bg-white/80 p-4 shadow-sm sm:p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -63,7 +85,7 @@ export const MasterplanSection: React.FC<MasterplanSectionProps> = ({ locale }) 
             className="transition-transform duration-200"
           >
             <MediaSlot
-              path={masterplan.imageSlot}
+              path="/assets/masterplan/masterplan.webp"
               type="image"
               aspectRatio="16/10"
               recommendedSize="2400x1500 (< 500 KB)"
@@ -71,22 +93,24 @@ export const MasterplanSection: React.FC<MasterplanSectionProps> = ({ locale }) 
           </div>
         </div>
 
-        {precincts.length > 0 && (
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {precincts.map((precinct, idx) => (
+        {precinctCards.length > 0 && (
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            {precinctCards.map((precinct) => (
               <div
                 key={precinct.id}
                 className="rounded-xl border border-[#C9A24B]/25 bg-[#FAF6EC] p-4"
               >
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-serif text-lg font-semibold text-[#0A3D2E]">
-                    {isConfirmed(precinct.name) ? precinct.name : `Precinct 0${idx + 1} — [TO CONFIRM]`}
+                    {precinct.name}
                   </h3>
                   <span className="rounded-full bg-[#0E6B73]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#0E6B73]">
                     {precinct.status}
                   </span>
                 </div>
-                <p className="mt-2 text-xs text-[#1B2420]/70">{precinct.notes}</p>
+                {precinct.notes && (
+                  <p className="mt-2 text-xs text-[#1B2420]/70">{precinct.notes}</p>
+                )}
               </div>
             ))}
           </div>

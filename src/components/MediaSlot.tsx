@@ -1,17 +1,6 @@
 import React from 'react';
 import { Film, Image as ImageIcon } from 'lucide-react';
-import manifestData from '../../content/media-manifest.json';
-import { IS_DEV, isConfirmed } from '../lib/content';
-
-interface SlotManifestEntry {
-  type: 'image' | 'video';
-  aspectRatio: string;
-  recommendedSize: string;
-  exists: boolean;
-  alt?: string;
-}
-
-const slotsMap = (manifestData.slots ?? {}) as Record<string, SlotManifestEntry>;
+import { IS_DEV, getAllowedMedia, isConfirmed } from '../lib/content';
 
 export interface MediaSlotProps {
   path: string;
@@ -29,15 +18,16 @@ export interface MediaSlotProps {
 }
 
 /**
- * Renders real media from /public/assets when marked `exists: true` in /content/media-manifest.json.
- * In development, renders a labelled grey placeholder with expected path, aspect ratio, and recommended size.
- * In production, empty slots render nothing (null).
+ * Reads /content/media-manifest.json.
+ * - Items with status "do-not-use-yet", "outdated", or "claims-check" never render on the live page.
+ * - Items present in the manifest with allowed status ("ok", "needs-better-file", "render") render real media.
+ * - Missing slots render a labelled placeholder in dev mode and null in production.
  */
 export const MediaSlot: React.FC<MediaSlotProps> = ({
   path,
   type,
-  aspectRatio,
-  recommendedSize,
+  aspectRatio = '16/9',
+  recommendedSize = '1600x900',
   alt,
   poster,
   autoPlayMutedLoop = false,
@@ -47,13 +37,10 @@ export const MediaSlot: React.FC<MediaSlotProps> = ({
   imgClassName = '',
   onVideoPlay,
 }) => {
-  const entry = slotsMap[path];
-  const resolvedType = type ?? entry?.type ?? (path.endsWith('.mp4') ? 'video' : 'image');
-  const resolvedAspect = aspectRatio ?? entry?.aspectRatio ?? '16/9';
-  const resolvedSize = recommendedSize ?? entry?.recommendedSize ?? '1600x900';
-  const exists = Boolean(entry?.exists);
+  const manifestItem = getAllowedMedia(path);
+  const resolvedType = type ?? (path.endsWith('.mp4') ? 'video' : 'image');
 
-  if (!exists) {
+  if (!manifestItem) {
     if (!IS_DEV) {
       return null;
     }
@@ -61,7 +48,7 @@ export const MediaSlot: React.FC<MediaSlotProps> = ({
     return (
       <div
         data-media-slot={path}
-        style={{ aspectRatio: resolvedAspect }}
+        style={{ aspectRatio }}
         className={`relative flex w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-dashed border-[#1B2420]/25 bg-[#E6E3DC] p-4 text-center text-[#1B2420]/75 ${className}`}
       >
         <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-[#1B2420]/10 text-[#0A3D2E]">
@@ -71,8 +58,8 @@ export const MediaSlot: React.FC<MediaSlotProps> = ({
           {path}
         </p>
         <p className="mt-1 text-[11px] text-[#1B2420]/65">
-          Ratio: <span className="font-medium">{resolvedAspect}</span> · Size:{' '}
-          <span className="font-medium">{resolvedSize}</span>
+          Ratio: <span className="font-medium">{aspectRatio}</span> · Size:{' '}
+          <span className="font-medium">{recommendedSize}</span>
         </p>
       </div>
     );
@@ -81,16 +68,15 @@ export const MediaSlot: React.FC<MediaSlotProps> = ({
   const resolvedAlt =
     alt && isConfirmed(alt)
       ? alt
-      : entry?.alt && isConfirmed(entry.alt)
-        ? entry.alt
+      : isConfirmed(manifestItem.alt)
+        ? manifestItem.alt
         : 'Mangla Greens Housing';
 
   if (resolvedType === 'video') {
-    const posterEntry = poster ? slotsMap[poster] : undefined;
-    const validPoster = posterEntry?.exists ? poster : undefined;
+    const validPoster = poster && getAllowedMedia(poster) ? poster : undefined;
 
     return (
-      <div style={{ aspectRatio: resolvedAspect }} className={`relative w-full overflow-hidden ${className}`}>
+      <div style={{ aspectRatio }} className={`relative w-full overflow-hidden ${className}`}>
         <video
           src={path}
           poster={validPoster}
@@ -108,7 +94,7 @@ export const MediaSlot: React.FC<MediaSlotProps> = ({
   }
 
   return (
-    <div style={{ aspectRatio: resolvedAspect }} className={`relative w-full overflow-hidden ${className}`}>
+    <div style={{ aspectRatio }} className={`relative w-full overflow-hidden ${className}`}>
       <img
         src={path}
         alt={resolvedAlt}
@@ -116,6 +102,11 @@ export const MediaSlot: React.FC<MediaSlotProps> = ({
         decoding="async"
         className={`h-full w-full object-cover ${imgClassName}`}
       />
+      {manifestItem.status === 'render' && (
+        <span className="absolute top-2.5 left-2.5 rounded-full bg-[#1B2420]/80 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider uppercase text-[#FAF6EC]">
+          Concept Render
+        </span>
+      )}
     </div>
   );
 };
