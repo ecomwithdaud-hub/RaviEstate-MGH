@@ -127,8 +127,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ locale }) => {
         >
           <div className="overflow-hidden rounded-2xl border border-[#C9A24B]/30 bg-[#1B2420]/30 p-2 shadow-2xl">
             <MediaSlot
-              path="/assets/hero/hero-video.mp4"
-              poster="/assets/hero/hero-poster.webp"
+              path="/assets/videos/WhatsApp Video 2026-11-30 at 2.52.52 PM.mp4"
+              poster="/assets/gallery/live/WhatsApp Image 2026-11-30 at 2.52.46 PM.jpeg"
               type="video"
               aspectRatio="16/9"
               recommendedSize="1920x1080 (< 15 MB)"

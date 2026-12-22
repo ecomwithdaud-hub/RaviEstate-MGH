@@ -270,16 +270,16 @@
     "note": "Text is printed on the image. Ask MGH for the clean photo."
   },
   {
-    "file": "/assets/gallery/live/202612051708.mp4",
+    "file": "/assets/videos/202612051708.mp4",
     "category": "video-new",
     "caption": "Site Video (Dec 2026)",
     "alt": "Mangla Greens Housing site video",
     "date": "2026-12-05",
     "status": "ok",
-    "note": "Over 20 MB (35.4 MB); compress with ffmpeg when convenient."
+    "note": ""
   },
   {
-    "file": "/assets/gallery/live/IMG_9993.JPG.jpeg",
+    "file": "/assets/gallery/live/img-9993.webp",
     "category": "gallery-live",
     "caption": "MGH Site View",
     "alt": "Mangla Greens Housing on-site photograph",
@@ -531,7 +531,7 @@
     "note": ""
   },
   {
-    "file": "/assets/gallery/live/WhatsApp Video 2026-11-30 at 2.52.52 PM.mp4",
+    "file": "/assets/videos/WhatsApp Video 2026-11-30 at 2.52.52 PM.mp4",
     "category": "video-earlier",
     "caption": "Site Video (Nov 2026)",
     "alt": "Mangla Greens Housing site video",
@@ -540,7 +540,7 @@
     "note": ""
   },
   {
-    "file": "/assets/gallery/live/WhatsApp Video 2026-12-05 at 10.55.21 PM.mp4",
+    "file": "/assets/videos/WhatsApp Video 2026-12-05 at 10.55.21 PM.mp4",
     "category": "video-new",
     "caption": "Site Video (Dec 2026)",
     "alt": "Mangla Greens Housing site video",
@@ -549,7 +549,7 @@
     "note": ""
   },
   {
-    "file": "/assets/gallery/live/WhatsApp Video 2026-12-05 at 3.45.50 PM.mp4",
+    "file": "/assets/videos/WhatsApp Video 2026-12-05 at 3.45.50 PM.mp4",
     "category": "video-new",
     "caption": "Site Video (Dec 2026)",
     "alt": "Mangla Greens Housing site video",
@@ -558,7 +558,7 @@
     "note": ""
   },
   {
-    "file": "/assets/gallery/live/WhatsApp Video 2026-12-05 at 5.28.49 PM.mp4",
+    "file": "/assets/videos/WhatsApp Video 2026-12-05 at 5.28.49 PM.mp4",
     "category": "video-new",
     "caption": "Site Video (Dec 2026)",
     "alt": "Mangla Greens Housing site video",
