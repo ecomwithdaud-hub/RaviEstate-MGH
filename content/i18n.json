@@ -1,0 +1,110 @@
+{
+  "en": {
+    "nav": {
+      "overview": "Overview",
+      "location": "Location",
+      "masterplan": "Masterplan",
+      "gallery": "Gallery",
+      "progress": "Progress",
+      "plots": "Plot Options",
+      "videos": "Videos",
+      "faqs": "FAQs",
+      "contact": "Contact"
+    },
+    "actions": {
+      "whatsapp": "WhatsApp Ravi Estate",
+      "call": "Call Now",
+      "share": "Share this page on WhatsApp",
+      "downloadPlan": "Download Payment Plan (PDF)",
+      "viewDocument": "Download PDF",
+      "zoomIn": "Zoom In",
+      "zoomOut": "Zoom Out",
+      "resetZoom": "Reset",
+      "close": "Close"
+    },
+    "sections": {
+      "quickFacts": { "eyebrow": "At a Glance", "title": "Project Quick Facts" },
+      "whyMgh": { "eyebrow": "The Distinction", "title": "Why Mangla Greens Housing" },
+      "location": { "eyebrow": "Connectivity", "title": "Location & Access" },
+      "masterplan": { "eyebrow": "Urban Design", "title": "Masterplan & Precincts" },
+      "gallery": { "eyebrow": "On Ground", "title": "Live Site Gallery" },
+      "progress": { "eyebrow": "Development", "title": "Site Progress & Timeline" },
+      "facilities": { "eyebrow": "Community", "title": "Facilities & Lifestyle" },
+      "plots": { "eyebrow": "Inventory", "title": "Plot Options" },
+      "booking": { "eyebrow": "Process", "title": "How Booking Works" },
+      "documents": { "eyebrow": "Verification", "title": "Documents & Approvals" },
+      "videos": { "eyebrow": "Media", "title": "Video Library" },
+      "faqs": { "eyebrow": "Clarity", "title": "Frequently Asked Questions" },
+      "finalCta": {
+        "eyebrow": "Direct Desk",
+        "title": "Speak Directly with Ravi Estate",
+        "subtitle": "Authorized briefing, site visit coordination, and official documentation."
+      }
+    },
+    "badges": {
+      "available": "Available",
+      "planned": "Planned",
+      "new": "New",
+      "earlier": "Earlier"
+    },
+    "footer": {
+      "authorizedDesk": "Authorized Sales & Briefing Desk",
+      "preparedBy": "Prepared by Team Zepra Tech",
+      "disclaimer": "All project details are published strictly from verified briefing records."
+    }
+  },
+  "ur": {
+    "nav": {
+      "overview": "[TO TRANSLATE]",
+      "location": "[TO TRANSLATE]",
+      "masterplan": "[TO TRANSLATE]",
+      "gallery": "[TO TRANSLATE]",
+      "progress": "[TO TRANSLATE]",
+      "plots": "[TO TRANSLATE]",
+      "videos": "[TO TRANSLATE]",
+      "faqs": "[TO TRANSLATE]",
+      "contact": "[TO TRANSLATE]"
+    },
+    "actions": {
+      "whatsapp": "[TO TRANSLATE]",
+      "call": "[TO TRANSLATE]",
+      "share": "[TO TRANSLATE]",
+      "downloadPlan": "[TO TRANSLATE]",
+      "viewDocument": "[TO TRANSLATE]",
+      "zoomIn": "[TO TRANSLATE]",
+      "zoomOut": "[TO TRANSLATE]",
+      "resetZoom": "[TO TRANSLATE]",
+      "close": "[TO TRANSLATE]"
+    },
+    "sections": {
+      "quickFacts": { "eyebrow": "[TO TRANSLATE]", "title": "[TO TRANSLATE]" },
+      "whyMgh": { "eyebrow": "[TO TRANSLATE]", "title": "[TO TRANSLATE]" },
+      "location": { "eyebrow": "[TO TRANSLATE]", "title": "[TO TRANSLATE]" },
+      "masterplan": { "eyebrow": "[TO TRANSLATE]", "title": "[TO TRANSLATE]" },
+      "gallery": { "eyebrow": "[TO TRANSLATE]", "title": "[TO TRANSLATE]" },
+      "progress": { "eyebrow": "[TO TRANSLATE]", "title": "[TO TRANSLATE]" },
+      "facilities": { "eyebrow": "[TO TRANSLATE]", "title": "[TO TRANSLATE]" },
+      "plots": { "eyebrow": "[TO TRANSLATE]", "title": "[TO TRANSLATE]" },
+      "booking": { "eyebrow": "[TO TRANSLATE]", "title": "[TO TRANSLATE]" },
+      "documents": { "eyebrow": "[TO TRANSLATE]", "title": "[TO TRANSLATE]" },
+      "videos": { "eyebrow": "[TO TRANSLATE]", "title": "[TO TRANSLATE]" },
+      "faqs": { "eyebrow": "[TO TRANSLATE]", "title": "[TO TRANSLATE]" },
+      "finalCta": {
+        "eyebrow": "[TO TRANSLATE]",
+        "title": "[TO TRANSLATE]",
+        "subtitle": "[TO TRANSLATE]"
+      }
+    },
+    "badges": {
+      "available": "[TO TRANSLATE]",
+      "planned": "[TO TRANSLATE]",
+      "new": "[TO TRANSLATE]",
+      "earlier": "[TO TRANSLATE]"
+    },
+    "footer": {
+      "authorizedDesk": "[TO TRANSLATE]",
+      "preparedBy": "Prepared by Team Zepra Tech",
+      "disclaimer": "[TO TRANSLATE]"
+    }
+  }
+}
